@@ -1,0 +1,23 @@
+# War Room v7: steps 53-62
+
+Each step is a new `war_room_sNN_*.js` file, loaded in order after step 52. Each one builds on the code before it.
+
+| Step | File | What it does |
+|---|---|---|
+| 53 | `war_room_s53_pwtoggle.js` | Every password box (sign-in, register, confirm, reset page) has an eye button that shows or hides what you type. Passwords are hidden again when the form is sent. |
+| 54 | `war_room_s54_mgstart.js` | Minigames (Minigame mode, challenge rooms, the Target Range) open on a **start card**: name, how to play in your control scheme, and a Start button. Nothing moves until the title card has gone and you click Start (or press Space / Enter / F, A / RT, or tap). |
+| 55 | `war_room_s55_creator3.js` | **Creator:** 1 Place never grabs an existing object (it says to use Move or Erase), 2 Move drags objects and markers with a hover outline. **Enemy types...** picks which kinds random (?) enemies can be (saved with the map). **End test** button and Esc > End test during a play test. Dying in a play test shows **TEST OVER**: Retry, Back to the editor, Save the map, Exit. Exit in the editor goes to the main menu. |
+| 56 | `war_room_s56_keyhunt2.js` | The trap key stays hidden and can't be picked up until **all three waves** are cleared, then a **10-second** timer starts. Hunters (every 10 s after that) give no XP, drops, ultimate charge or lifesteal. |
+| 57 | `war_room_s57_powerup.js` | Altars and the challenge pedestal are solid (walk up and touch an altar to claim it). In rooms where you can't fight, the attack button walks toward the cursor: **click and hold** to keep walking. "No fighting here" shows at most once per room and fades. |
+| 58 | `war_room_s58_medicine.js` | Sister Wren's medicine is **hidden**: a 25-second hunt during the fight, a warmth meter, visible and takeable only when you are close. Run out of time and it is gone for the run. |
+| 59 | `war_room_s59_runfixes.js` | A new campaign starts **without a pet** (Kestrel offers one after Level 4 each run). Pop-ups expire after 3.5 s of real time; the stuck "Scrap Wisp level 3..." pet message is gone. "Decide later" on a pet upgrade waits a level. **R reloads** with the blade or a gadget out too, including after a level is won before the exit door. **Level 8 trap room:** the Ashen Dragon is the final wave, with a boss bar. |
+| 60 | `war_room_s60_balance.js` | **Level 6** much harder: enemy HP x1.45, damage x1.22, +2 enemies a wave, more elites, Moss Golems and Hunters in early waves, the Ruin Golem calls Jungle Stalkers. **Level 7 Leviathan:** +30% HP, Tentacle Slam, Whirlpool, chained attacks below half health, Harpooners and Deep Divers join. **Survival** scales with your rank and perks: enemy HP, damage and wave size. |
+| 61 | `war_room_s61_roomstories.js` | **Each kind of room has its own people**, met once a level in the campaign. **Pell** (trap rooms) is caged as bait; once the waves are clear, free him (+25% health, +5 s on the next key hunt) or take his rations (XP). Free him 3 times and the dragon starts with 15% less health; leave him twice and trap waves bring 2 extra enemies. **Captain Vey** (war rooms) briefs you on the boss: take her intel (+15% damage to the boss) or send her squad (boss starts at 85%; two wounds and she's out). If she's still in the war, her squad clears the dragon's court once. **Mother Sefa** (power-up rooms): a blood offering (-10 max health, +1 random perk rank), a blessing (full heal) or a story (XP and lore). Three offerings earn her Ward: one killing blow leaves you at 1 health. New art: actors and portraits for all three. Two new trophies. Also: once the waves are clear, the key always shows. |
+| 62 | `war_room_s62_polish.js` | Fixes found in testing: a minigame's clock stays at 0 until Start. TEST OVER no longer shows a leftover editor message. Wren's medicine meter moves below the key radar or a boss bar. The Creator preloads enemy pictures for the Enemy types picker. |
+
+## Server
+- `server/maps.js`: v2 maps keep the `pool` list (up to 30 enemy kinds) from **Enemy types...**.
+
+## Tests
+- Headless: `sh test/run_all.sh` runs 43 suites plus the server and WebSocket tests. New suites: s54, s55, s57-s62. Updated: s21, s30, s36, s40, s42, s47 and s50, which now test the v7 behaviour.
+- Browser: `BASE=http://localhost:8080 sh test/e2e/run_e2e.sh` now also runs `v7_e2e`, which covers the password eye, the minigame start card, the trap key after the waves with a 10 s timer, Pell, Vey and Sefa, Hunters giving nothing, reloading before the exit door, and click-and-hold in power-up rooms. `creator_e2e` covers Place vs Move, the Enemy types picker, End test, TEST OVER and Exit to the main menu.

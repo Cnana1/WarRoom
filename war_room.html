@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>War Room</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#07080b">
+<style>
+  /* bundled fonts (SIL Open Font License - see assets/fonts/licenses) */
+  @font-face { font-family: "Black Ops One"; src: url(assets/fonts/BlackOpsOne.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Rajdhani"; font-weight: 500; src: url(assets/fonts/Rajdhani-500.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Rajdhani"; font-weight: 600; src: url(assets/fonts/Rajdhani-600.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Rajdhani"; font-weight: 700; src: url(assets/fonts/Rajdhani-700.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Creepster"; src: url(assets/fonts/Creepster.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Metal Mania"; src: url(assets/fonts/MetalMania.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Cinzel"; font-weight: 700; src: url(assets/fonts/Cinzel-700.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Cinzel"; font-weight: 900; src: url(assets/fonts/Cinzel-900.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Orbitron"; font-weight: 700; src: url(assets/fonts/Orbitron-700.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Orbitron"; font-weight: 900; src: url(assets/fonts/Orbitron-900.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "IM Fell English"; src: url(assets/fonts/IMFellEnglish.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Special Elite"; src: url(assets/fonts/SpecialElite.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Caesar Dressing"; src: url(assets/fonts/CaesarDressing.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Pirata One"; src: url(assets/fonts/PirataOne.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "Grenze Gotisch"; font-weight: 700; src: url(assets/fonts/GrenzeGotisch-700.woff2) format("woff2"); font-display: swap; }
+
+  html, body { margin: 0; height: 100%; background: #07080b; font-family: Rajdhani, Arial, sans-serif; color: #c8ccd4; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; overflow-x: hidden; }
+
+  #gameWrap { display: flex; flex-direction: column; align-items: center; background: #07080b; }
+  #stage { position: relative; line-height: 0; }
+  #theCanvas {
+    display: block; user-select: none; outline: none; background: #000; border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.05);
+    width: min(98vw, calc((100vh - 46px) * 1.3333), 1600px); height: auto; aspect-ratio: 4 / 3;
+    cursor: url(assets/sprites/ui/cursor_arrow.png) 3 2, default;
+  }
+  #gameWrap:fullscreen { justify-content: center; margin: 0; background: #000; }
+  #gameWrap:fullscreen #theCanvas { width: min(100vw, 133.33vh); border-radius: 0; box-shadow: none; }
+  #gameWrap:fullscreen #bar { display: none; }
+  #bar { display: flex; gap: 14px; align-items: center; margin: 8px 0 6px; font-size: 13px; color: #7d8494; }
+  #bar button {
+    padding: 4px 12px; border-radius: 6px; border: 1px solid #3a3f4d; background: #15171e; color: #c8ccd4;
+    cursor: pointer; font: 700 13px Rajdhani, Arial, sans-serif;
+  }
+  #bar button:hover { border-color: #f2c94c; color: #f2c94c; }
+  noscript { color: #ff8a7a; }
+</style>
+</head>
+<body>
+  <div id="gameWrap">
+    <div id="stage">
+      <canvas id="theCanvas" tabindex="1" width="960" height="720"></canvas>
+      <!-- the sign-in panel (Step 15) is added here by war_room_s15_accounts.js -->
+    </div>
+    <div id="bar">
+      <button id="fsBtn" type="button" onclick="toggleFullscreen()">&#x26F6; Fullscreen (F11)</button>
+      <span>WASD move &bull; mouse aim &bull; click / Space attack &bull; Shift sprint &bull; Q ultimate &bull; E signature &bull; Esc pause &bull; controller supported</span>
+    </div>
+  </div>
+  <noscript>War Room needs JavaScript.</noscript>
+
+  <!-- data -->
+  <script src="war_room_data.js"></script>
+  <script src="war_room_data2.js"></script>
+  <script src="war_room_data3.js"></script>
+  <script src="war_room_data4.js"></script>
+  <script src="assets/arena_data.js"></script>
+  <script src="assets/creator/creator_data.js"></script>
+  <script src="assets/audio/audio_manifest.js"></script>
+  <script src="assets/audio/voice_manifest.js"></script>
+  <!-- engine (step 4) + every step built on top of it, in order -->
+  <script src="war_room.js"></script>
+  <script src="war_room_s5.js"></script>
+  <script src="war_room_s6.js"></script>
+  <script src="war_room_s7.js"></script>
+  <script src="war_room_s8.js"></script>
+  <script src="war_room_s9.js"></script>
+  <script src="war_room_s10.js"></script>
+  <script src="war_room_s11_audio.js"></script>
+  <script src="war_room_s12_ui.js"></script>
+  <script src="war_room_s13_hud.js"></script>
+  <script src="war_room_s14_flow.js"></script>
+  <script src="war_room_s15_accounts.js"></script>
+  <script src="war_room_s16_training.js"></script>
+  <script src="war_room_s17_gamepad.js"></script>
+  <!-- Act II (steps 18-25) -->
+  <script src="war_room_s18_world.js"></script>
+  <script src="war_room_s19_arsenal.js"></script>
+  <script src="war_room_s20_progress.js"></script>
+  <script src="war_room_s21_doors.js"></script>
+  <script src="war_room_s22_codex.js"></script>
+  <script src="war_room_s23_daily.js"></script>
+  <script src="war_room_s24_voice.js"></script>
+  <script src="war_room_s25_polish.js"></script>
+  <script src="war_room_s26_fixes.js"></script>
+  <script src="war_room_s27_accounts.js"></script>
+  <script src="war_room_s28_tutorial.js"></script>
+  <script src="war_room_s29_art.js"></script>
+  <script src="war_room_s30_story.js"></script>
+  <script src="war_room_s31_social.js"></script>
+  <script src="war_room_s32_pets.js"></script>
+  <script src="war_room_s33_minigames.js"></script>
+  <script src="war_room_s34_versus.js"></script>
+  <script src="war_room_s35_online.js"></script>
+  <script src="war_room_s36_creator.js"></script>
+  <script src="war_room_s37_access.js"></script>
+  <script src="war_room_s38_onboarding.js"></script>
+  <script src="war_room_s39_voicechat.js"></script>
+  <script src="war_room_s40_creator2.js"></script>
+  <script src="war_room_s41_chest.js"></script>
+  <script src="war_room_s42_input_fixes.js"></script>
+  <script src="war_room_s43_enemy_unstick.js"></script>
+  <script src="war_room_s44_float_cleanup.js"></script>
+  <script src="war_room_s45_fullscreen.js"></script>
+  <script src="war_room_s46_pathing.js"></script>
+  <script src="war_room_s47_pets2.js"></script>
+  <script src="war_room_s48_ult_tree.js"></script>
+  <script src="war_room_s49_reload.js"></script>
+  <script src="war_room_s50_keyhunt.js"></script>
+  <script src="war_room_s51_difficulty.js"></script>
+  <script src="war_room_s52_throne.js"></script>
+  <script src="war_room_s53_pwtoggle.js"></script>
+  <script src="war_room_s54_mgstart.js"></script>
+  <script src="war_room_s55_creator3.js"></script>
+  <script src="war_room_s56_keyhunt2.js"></script>
+  <script src="war_room_s57_powerup.js"></script>
+  <script src="war_room_s58_medicine.js"></script>
+  <script src="war_room_s59_runfixes.js"></script>
+  <script src="war_room_s60_balance.js"></script>
+<script src="war_room_s61_roomstories.js"></script>
+<script src="war_room_s62_polish.js"></script>
+<script src="war_room_s63_people2.js"></script>
+<script src="war_room_s64_fixes.js"></script>
+<script src="war_room_s65_finale.js"></script>
+<script src="war_room_s66_playfixes.js"></script>
+<script src="war_room_s67_supply.js"></script>
+</body>
+</html>

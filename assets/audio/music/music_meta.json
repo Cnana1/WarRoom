@@ -1,0 +1,146 @@
+{
+ "menu": {
+  "loopStart": 0.6,
+  "loopEnd": 40.6,
+  "bpm": 96,
+  "bars": 16
+ },
+ "level2": {
+  "loopStart": 0.6,
+  "loopEnd": 44.23637,
+  "bpm": 88,
+  "bars": 16
+ },
+ "level3": {
+  "loopStart": 0.6,
+  "loopEnd": 31.56773,
+  "bpm": 124,
+  "bars": 16
+ },
+ "level4": {
+  "loopStart": 0.6,
+  "loopEnd": 48.6,
+  "bpm": 80,
+  "bars": 16
+ },
+ "level5": {
+  "loopStart": 0.6,
+  "loopEnd": 33.70345,
+  "bpm": 116,
+  "bars": 16
+ },
+ "survival": {
+  "loopStart": 0.6,
+  "loopEnd": 28.83528,
+  "bpm": 136,
+  "bars": 16
+ },
+ "ghost": {
+  "loopStart": 0.6,
+  "loopEnd": 45.6,
+  "bpm": 64,
+  "bars": 12
+ },
+ "training": {
+  "loopStart": 0.6,
+  "loopEnd": 19.8,
+  "bpm": 100,
+  "bars": 8
+ },
+ "boss1": {
+  "loopStart": 0.6,
+  "loopEnd": 22.41819,
+  "bpm": 132,
+  "bars": 12
+ },
+ "boss2": {
+  "loopStart": 0.6,
+  "loopEnd": 24.6,
+  "bpm": 120,
+  "bars": 12
+ },
+ "boss3": {
+  "loopStart": 0.6,
+  "loopEnd": 21.17143,
+  "bpm": 140,
+  "bars": 12
+ },
+ "boss4": {
+  "loopStart": 0.6,
+  "loopEnd": 23.45714,
+  "bpm": 126,
+  "bars": 12
+ },
+ "boss5": {
+  "loopStart": 0.6,
+  "loopEnd": 21.46957,
+  "bpm": 138,
+  "bars": 12
+ },
+ "sting_victory": {
+  "sting": true
+ },
+ "sting_defeat": {
+  "sting": true
+ },
+ "sting_boss": {
+  "sting": true
+ },
+ "sting_ghost": {
+  "sting": true
+ },
+ "sting_clear": {
+  "sting": true
+ },
+ "level1": {
+  "loopStart": 0.6,
+  "loopEnd": 34.88571,
+  "bpm": 112,
+  "bars": 16
+ },
+ "level6": {
+  "loopStart": 0.6,
+  "loopEnd": 37.52308,
+  "bpm": 104,
+  "bars": 16
+ },
+ "level7": {
+  "loopStart": 0.6,
+  "loopEnd": 24.6,
+  "bpm": 120,
+  "bars": 16
+ },
+ "level8": {
+  "loopStart": 0.6,
+  "loopEnd": 42.33914,
+  "bpm": 92,
+  "bars": 16
+ },
+ "boss6": {
+  "loopStart": 0.6,
+  "loopEnd": 22.09254,
+  "bpm": 134,
+  "bars": 12
+ },
+ "boss7": {
+  "loopStart": 0.6,
+  "loopEnd": 23.1,
+  "bpm": 128,
+  "bars": 12
+ },
+ "boss8": {
+  "loopStart": 0.6,
+  "loopEnd": 20.6,
+  "bpm": 144,
+  "bars": 12
+ },
+ "victory": {
+  "loopStart": 0.6,
+  "loopEnd": 36.15556,
+  "bpm": 108,
+  "bars": 16
+ },
+ "sting_finale": {
+  "sting": true
+ }
+}

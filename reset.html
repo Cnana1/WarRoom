@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>War Room - Reset password</title>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<style>
+  @font-face { font-family: "Black Ops One"; src: url(assets/fonts/BlackOpsOne.woff2) format("woff2"); }
+  @font-face { font-family: "Rajdhani"; font-weight: 600; src: url(assets/fonts/Rajdhani-600.woff2) format("woff2"); }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #07080b radial-gradient(circle at 50% 30%, #1a1c26, #07080b 70%); color: #e8e8ee; font: 600 16px Rajdhani, Arial, sans-serif; }
+  .card { width: min(380px, 90vw); padding: 24px; border-radius: 12px; border: 1px solid rgba(242,201,76,.45); background: linear-gradient(180deg, rgba(26,28,38,.95), rgba(10,11,16,.96)); box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+  h1 { margin: 0 0 6px; font: 400 26px "Black Ops One", Arial; color: #f2c94c; text-align: center; letter-spacing: 1px; }
+  p { color: #9aa0ac; text-align: center; margin: 0 0 14px; }
+  label { display: block; font-size: 13px; color: #9aa0ac; margin: 10px 0 4px; }
+  input { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 7px; border: 1px solid #3a3f4d; background: #0c0d12; color: #fff; font: 600 16px Rajdhani, Arial; }
+  button { width: 100%; margin-top: 14px; padding: 11px; border: none; border-radius: 8px; background: linear-gradient(180deg, #3d9a63, #24683f); color: #fff; font: 400 18px "Black Ops One", Arial; cursor: pointer; }
+  .msg { min-height: 20px; margin-top: 10px; text-align: center; } .err { color: #ff8a7a; } .ok { color: #8ae0b0; }
+  a { color: #56ccf2; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>WAR ROOM</h1><p>Choose a new password</p>
+  <form id="f">
+    <label for="p1">NEW PASSWORD</label><input type="password" id="p1" minlength="6" maxlength="72" autocomplete="new-password" required>
+    <label for="p2">AGAIN</label><input type="password" id="p2" minlength="6" maxlength="72" autocomplete="new-password" required>
+    <button type="submit" id="go">SAVE PASSWORD</button>
+  </form>
+  <div class="msg" id="m"></div>
+</div>
+<script>
+  var t = new URLSearchParams(location.search).get("t") || "";
+  var m = document.getElementById("m");
+  if (!t) { m.textContent = "This link is missing its code. Ask for a new reset email in the game."; m.className = "msg err"; }
+  document.getElementById("f").onsubmit = function (e) {
+    e.preventDefault();
+    var a = document.getElementById("p1").value, b = document.getElementById("p2").value;
+    if (a !== b) { m.textContent = "The passwords do not match."; m.className = "msg err"; return; }
+    var body = new URLSearchParams(); body.set("action", "reset"); body.set("t", t); body.set("pass", a);
+    document.getElementById("go").disabled = true;
+    fetch("api.php", { method: "POST", body: body }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.ok) { m.innerHTML = 'Password saved. <a href="./">Back to the game</a> and sign in.'; m.className = "msg ok"; document.getElementById("f").style.display = "none"; }
+      else { m.textContent = j.message || "That did not work."; m.className = "msg err"; document.getElementById("go").disabled = false; }
+    }).catch(function () { m.textContent = "Could not reach the server."; m.className = "msg err"; document.getElementById("go").disabled = false; });
+  };
+</script>
+<script src="war_room_s53_pwtoggle.js"></script>
+<script>pwEnhance(document);</script>
+</body>
+</html>

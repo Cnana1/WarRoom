@@ -1,0 +1,12 @@
+{
+  "name": "war-room",
+  "version": "4.0.0",
+  "private": true,
+  "description": "War Room - a level-based browser game (one Node server: game, accounts, leaderboards, multiplayer).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "sh test/run_all.sh"
+  },
+  "engines": { "node": ">=22.13 <25" }
+}

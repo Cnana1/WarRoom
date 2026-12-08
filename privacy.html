@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>War Room - Privacy policy</title>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<style>
+  @font-face { font-family: "Black Ops One"; src: url(assets/fonts/BlackOpsOne.woff2) format("woff2"); }
+  @font-face { font-family: "Rajdhani"; font-weight: 600; src: url(assets/fonts/Rajdhani-600.woff2) format("woff2"); }
+  body { margin: 0; background: #07080b; color: #d8dce4; font: 600 17px/1.55 Rajdhani, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font: 400 32px "Black Ops One", Arial; color: #f2c94c; margin: 0 0 4px; letter-spacing: 1px; }
+  h2 { font: 400 19px "Black Ops One", Arial; color: #f2c94c; margin: 28px 0 6px; letter-spacing: .5px; }
+  .sub { color: #8a909c; margin-bottom: 18px; } ul { padding-left: 22px; } li { margin: 4px 0; } a { color: #56ccf2; }
+  .box { border: 1px solid #2a2e3a; background: #0e1016; border-radius: 10px; padding: 12px 16px; }
+  code { color: #ffe08a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PRIVACY POLICY</h1>
+  <div class="sub">War Room &middot; last updated <span id="upd">2026-10-26</span></div>
+  <p class="box">Short version: we keep only what the game needs to run your account, never sell anything, and you can delete your account (and everything tied to it) from inside the game at any time.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><b>Username</b> - shown on leaderboards and to friends.</li>
+    <li><b>Password</b> - stored only as a salted, scrambled hash (PBKDF2-SHA256). We never see or store the real password.</li>
+    <li><b>Email address</b> (optional) - only used to send password-reset links. If you sign in with Google, we receive your Google account id and verified email.</li>
+    <li><b>Game data</b> - stats, trophies, scenes you have watched, your saved run, settings, emote loadout, pets and any maps you create.</li>
+    <li><b>Scores</b> - Daily Challenge and survival results (name, score, time, fighter).</li>
+    <li><b>Friends and online play</b> - your friend code, friend list and requests; while you are signed in, your friends can see whether you are online, in a lobby or in a match. Match inputs are relayed between the two players and not stored; only win / loss totals and your best co-op wave are kept.</li>
+    <li><b>Voice chat</b> (optional, off unless you turn it on) - your microphone is only used while you are in an online lobby or match with voice chat on, and only the other player in that lobby hears you. Audio goes directly between your two browsers (peer-to-peer); our server only passes the connection setup and never receives, records or stores any audio. Your browser asks for microphone permission first, and you can mute yourself or your partner at any time. Like any direct connection, the other player's browser can see your IP address; if a relay (TURN) server is used, audio passes through it encrypted and is not stored.</li>
+    <li><b>Server logs</b> - IP addresses and request times, kept briefly to stop abuse (for example, too many sign-in attempts).</li>
+  </ul>
+
+  <h2>Why, and who sees it</h2>
+  <ul>
+    <li>Everything is used only to run the game: sign-in, saving progress, leaderboards and multiplayer.</li>
+    <li>Data is stored on our game server, hosted by <b id="host">Railway (railway.app)</b>.</li>
+    <li id="mailLi">Password-reset emails are sent through <b id="mail">an email delivery service</b>, which receives your email address and the message.</li>
+    <li id="gLi">If you choose "Sign in with Google", Google handles that sign-in under its own privacy policy.</li>
+    <li>Other players can see your username, scores, trophies on leaderboards, and anything you share (maps you save, with your username as the creator, and preset emotes in lobbies - there is no free-text chat).</li>
+    <li>We do not sell, rent or share your data with advertisers. The game has no ads and no third-party trackers.</li>
+  </ul>
+
+  <h2>Retention and deletion</h2>
+  <ul>
+    <li>Account data is kept until you delete your account. Daily scores older than 30 days are removed automatically.</li>
+    <li>Reset links expire after 45 minutes; sign-in sessions after 30 days.</li>
+    <li>Backups of the database are kept for 7 days, then overwritten.</li>
+    <li><b>Delete your account:</b> Options &rarr; Account &rarr; Delete account. This removes your account, saves, trophies and leaderboard entries immediately (backups roll off within 7 days).</li>
+  </ul>
+
+  <h2>Browser storage</h2>
+  <ul>
+    <li>The game uses your browser's local storage for settings, your sign-in session (if you choose "Keep me signed in"), guest progress, a guest tag for the Daily board, and a copy of your saved run.</li>
+    <li>No advertising cookies are used. Clearing your browser data removes these.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Accounts are for players aged 13 or older. If you believe a child under 13 has made an account, contact us and we will delete it.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or deletion requests: <b id="contact">see the contact address set by the game's host</b>.</p>
+</main>
+<script>
+  fetch("api.php", { method: "POST", body: new URLSearchParams({ action: "site_info" }) }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.ok) return;
+    if (j.contact) document.getElementById("contact").innerHTML = '<a href="mailto:' + j.contact + '">' + j.contact + "</a>";
+    if (j.host) document.getElementById("host").textContent = j.host;
+    if (j.mailProvider) document.getElementById("mail").textContent = j.mailProvider; else document.getElementById("mailLi").style.display = "none";
+    if (!j.google) document.getElementById("gLi").style.display = "none";
+  }).catch(function () {});
+</script>
+</body>
+</html>
